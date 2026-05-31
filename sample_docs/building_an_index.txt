@@ -1,0 +1,11 @@
+Building a semantic index starts with collecting raw documents. Plain text and
+Markdown read directly; PDFs need text extraction per page. Long files are split
+into overlapping chunks so each vector covers a focused passage.
+
+Each chunk is embedded in batches for throughput, then appended to the vector
+index alongside metadata: source path, chunk id, and the original text. When
+the ingest finishes, you save the index and metadata to a data directory.
+
+Searching reloads the index, embeds the query with the same model settings, and
+returns the top-k chunks by cosine similarity in quantized space. Snippets help
+you judge relevance before opening the full file.

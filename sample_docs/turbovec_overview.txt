@@ -1,0 +1,11 @@
+TurboVec is a Rust vector index with Python bindings, built on the TurboQuant
+algorithm from Google Research. It targets RAG workloads where you want fast
+approximate nearest-neighbor search on quantized embeddings.
+
+The Python API is small: create a TurboQuantIndex with dimension and bit width,
+call add() with a float32 matrix, then search() with a query vector. Indices
+persist to disk with write() and load(). No external vector database service is
+required.
+
+docsearch wires TurboVec to local sentence-transformers embeddings so you can
+index a folder of files and search from the command line without cloud access.

@@ -1,0 +1,14 @@
+Vector quantization compresses high-dimensional embedding vectors by replacing
+each coordinate with a small code from a finite alphabet. Instead of storing
+32-bit floats, the index keeps compact codes and reconstructs approximate vectors
+at search time.
+
+TurboQuant is a data-oblivious quantizer: it does not need a training pass over
+your corpus. You add vectors online and search immediately. At 4 bits per
+dimension, storage is eight times smaller than a naive float32 index while
+preserving strong recall for semantic retrieval.
+
+Researchers use quantization when embedding collections grow to millions of
+chunks and RAM becomes the bottleneck. The tradeoff is approximate distance
+scores, but for RAG and document search the ranking quality often stays
+competitive with full-precision baselines.

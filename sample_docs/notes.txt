@@ -1,0 +1,2 @@
+Semantic search finds documents by meaning, not just keywords.
+You can ask natural language questions and get relevant passages back.

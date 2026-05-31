@@ -1,0 +1,10 @@
+Local embedding models run entirely on your CPU or GPU. sentence-transformers
+downloads weights once from Hugging Face, then inference happens offline. Popular
+choices for English retrieval include BGE, E5, and MiniLM families.
+
+BGE-base-en-v1.5 produces 768-dimensional vectors and expects a short instruction
+prefix on queries for asymmetric retrieval. Document passages are embedded as-is;
+only the query string is prefixed before encoding.
+
+Keeping embeddings local is important for regulated environments, air-gapped
+networks, and personal knowledge bases where documents must not leave the machine.

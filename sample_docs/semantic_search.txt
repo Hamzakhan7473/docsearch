@@ -1,0 +1,12 @@
+Semantic search matches queries by meaning rather than exact keywords. Two
+sentences can share no words in common yet describe the same idea; a good
+embedding model maps them close together in vector space.
+
+A typical pipeline embeds every document chunk once, stores the vectors in an
+index, and at query time embeds the user question. Nearest-neighbor lookup returns
+the most relevant passages. This works well for FAQs, wikis, support tickets,
+and personal note archives.
+
+Unlike lexical search, semantic search handles paraphrases and synonyms naturally.
+It struggles when users need precise identifiers such as error codes or SKUs;
+hybrid systems often combine BM25 with dense retrieval.
